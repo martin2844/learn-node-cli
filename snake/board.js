@@ -8,20 +8,20 @@ const borderBR = '╝';
 
 import { cup, centerPosition, boardOuterSize } from './utils.js';
 
-const cellW = 2;                  // <-- ancho visual por celda (compensa aspecto)
-// size = lado interno lógico (25)
+const cellW = 2;                  // <-- visual width per cell (compensates for aspect ratio)
+// size = internal logical side length (25)
 export function drawBoard(size, term = { columns: process.stdout.columns, rows: process.stdout.rows }) {
   const [outerW, outerH] = boardOuterSize(size, cellW);
   const [top, left] = centerPosition(outerW, outerH, term.columns, term.rows);
   const out = [];
-  // fila superior
+  // top row
   out.push(cup(top, left), borderTL, borderH.repeat(size * cellW), borderTR);
-  // filas interiores
+  // interior rows
   const emptyRow = ' '.repeat(size * cellW);
   for (let y = 0; y < size; y++) {
     out.push(cup(top + 1 + y, left), borderV, emptyRow, borderV);
   }
-  // fila inferior
+  // bottom row
   out.push(cup(top + outerH - 1, left), borderBL, borderH.repeat(size * cellW), borderBR);
   return out.join('');
 }
