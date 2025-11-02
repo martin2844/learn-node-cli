@@ -48,9 +48,9 @@ out.push(cup(40, 125), "y40, x125")
 
 
 process.stdin.on('data', (key) => {
-    // salir con Ctrl+C o ESC
+    // exit with Ctrl+C or ESC
     if (key === '\u0003' || key === '\x1b') {
-      // cleanup (lo formalizamos abajo en #5)
+      // cleanup (we'll formalize this below in #5)
       esc('\x1b[0m\x1b[?25h\x1b[?1049l\n');
       process.exit(0);
     }

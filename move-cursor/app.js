@@ -1,8 +1,8 @@
-// ¿Qué es una “escape sequence” ANSI?
-// Los terminales entienden comandos especiales que empiezan con el byte ESC (\x1b) seguido de [ y parámetros. Ejemplos:
-// \x1b[2J → limpiar la pantalla
-// \x1b[?25l → ocultar cursor
-// \x1b[10;5H → mover cursor a fila 10, columna 5 (CUP)
+// What is an ANSI escape sequence?
+// Terminals understand special commands that start with the ESC byte (\x1b) followed by [ and parameters. Examples:
+// \x1b[2J → clear the screen
+// \x1b[?25l → hide cursor
+// \x1b[10;5H → move cursor to row 10, column 5 (CUP)
 import { cup, esc, clear, hideCursor } from './utils.js';
 
 // Make console detect keypresses
@@ -31,9 +31,9 @@ const text = 'Codigomate';
 
 function drawStep() {
   const out = [];
-  // borrar la posición anterior - la cantidad de espacios
+  // clear the previous position - the amount of spaces
   out.push(cup(prevRow, prevCol), ' '.repeat(text.length));
-  // dibujar en la posición nueva
+  // draw at the new position
   out.push(cup(row, col), text);
   // print the board
   esc(out.join(''));
@@ -46,14 +46,14 @@ let currColor = 0;
 
 // Listen for keypresses
 process.stdin.on('data', (key) => {
-    // salir con Ctrl+C o ESC
+    // exit with Ctrl+C or ESC
     if (key === '\u0003' || key === '\x1b') {
-      // cleanup (lo formalizamos abajo en #5)
+      // cleanup (we'll formalize this below in #5)
       esc('\x1b[0m\x1b[?25h\x1b[?1049l\n');
       process.exit(0);
     }
   
-    // flechas: ↑ ↓ ← →
+    // arrows: ↑ ↓ ← →
     if (key === '\x1b[A') row--;        // up
     else if (key === '\x1b[B') row++;   // down
     else if (key === '\x1b[D') col--;   // left
@@ -64,21 +64,21 @@ process.stdin.on('data', (key) => {
       // change color
       esc(colors[currColor]);
     }
-    else return; // otras teclas: ignorar
+    else return; // other keys: ignore
   
-    // límites según tamaño actual de la terminal (no usamos W/H fijos)
+    // limits according to current terminal size (we don't use fixed W/H)
     const curH = process.stdout.rows;
     const curW = process.stdout.columns;
     if (row < 1) row = 1;
     if (col < 1) col = 1;
     if (row > curH) row = curH;
-    if (col > curW - text.length) col = curW - text.length; // la cantidad de espacios del texto
+    if (col > curW - text.length) col = curW - text.length; // the amount of spaces in the text
   
     drawStep();
   });
 
 
-// primer frame
+// first frame
 drawStep();
 
 esc(cup(row, col));
